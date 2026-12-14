@@ -1,0 +1,17 @@
+{% extends 'library/layout.html' %}
+{% block title %}Auteurs{% endblock %}
+{% block content %}
+<h1>Auteurs</h1>
+{% if auteurs %}
+<table class="table table-striped">
+  <thead><tr><th>Nom</th><th>Prénom</th></tr></thead>
+  <tbody>
+  {% for auteur in auteurs %}
+    <tr><td>{{ auteur.nom }}</td><td>{{ auteur.prenom }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">Aucun auteur enregistré.</div>
+{% endif %}
+{% endblock %}

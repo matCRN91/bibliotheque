@@ -1,0 +1,30 @@
+{% extends 'library/layout.html' %}
+{% block title %}Livres{% endblock %}
+{% block content %}
+<h1>Livres</h1>
+{% if livres %}
+<table class="table table-striped">
+  <thead>
+    <tr><th>Titre</th><th>Auteur</th><th>Année</th><th>Lecteurs</th></tr>
+  </thead>
+  <tbody>
+  {% for livre in livres %}
+    <tr>
+      <td>{{ livre.titre }}</td>
+      <td>{{ livre.auteur }}</td>
+      <td>{{ livre.date_publication }}</td>
+      <td>
+        {% for lecteur in livre.lecteurs.all %}
+          {{ lecteur.nom }}{% if not forloop.last %}, {% endif %}
+        {% empty %}
+          <em>Aucun lecteur</em>
+        {% endfor %}
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="alert alert-info">Aucun livre enregistré pour le moment.</div>
+{% endif %}
+{% endblock %}
